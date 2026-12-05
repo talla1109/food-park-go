@@ -1,0 +1,122 @@
+/* ===== Food Park Go – style.css (cream + orange redesign) ===== */
+:root{
+  --o:#F7842E;      /* orange ng reference: buttons, chips, + button */
+  --ot:#B04407;     /* mas madilim na orange para sa maliliit na text (para mabasa) */
+  --o2:#FDE6DA;     /* peach: chips, tiles, search */
+  --bg:#FFF4EE;     /* cream background */
+  --cd:#FFFAF7;     /* cards */
+  --tx:#2A2320;     /* dark text */
+  --mu:#6F5E54;     /* secondary text */
+  --bd:#F5DDD0;     /* borders */
+  --ok:#1F6B3D;--okb:#DFF3E5;--wr:#8A5A00;--wrb:#FDEBC8;--er:#B3261E;
+  --bk:#2A2320;     /* toast */
+  --out:linear-gradient(135deg,#F98A4B,#EE6644); /* background sa labas ng phone (desktop) */
+  --sh:0 8px 20px rgba(238,102,68,.15);
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:Rubik,system-ui,sans-serif;background:var(--out);color:var(--tx);display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ot);outline-offset:2px}
+
+/* Phone frame */
+.ph{position:relative;width:100%;max-width:410px;height:100%;max-height:820px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;border-radius:0}
+@media(min-width:500px){.ph{border-radius:36px;height:min(100%,820px);box-shadow:0 24px 60px rgba(120,40,10,.35)}}
+h1,h2,h3,.h{font-family:Rubik,sans-serif;font-weight:600;margin:0;line-height:1.15}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Header at bottom navigation */
+header{background:var(--bg);color:var(--tx);display:flex;align-items:center;gap:8px;padding:16px 16px 8px;min-height:68px}
+header .t{flex:1;font:600 20px Rubik;text-align:center}
+.ib{width:46px;height:46px;border-radius:16px;background:var(--o2);color:var(--ot);position:relative;display:grid;place-items:center}
+.bd{position:absolute;top:2px;right:2px;background:var(--ot);color:#fff;font:600 11px Rubik;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 4px}
+main{flex:1;overflow:auto;padding:8px 16px 16px}
+nav{display:flex;background:var(--cd);border-radius:26px 26px 0 0;box-shadow:0 -6px 18px rgba(238,102,68,.12);padding:8px 8px 6px}
+nav button{flex:1;padding:4px 0;font:500 12px Rubik;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;min-height:56px}
+nav button i{font-style:normal;width:54px;height:32px;border-radius:16px;display:grid;place-items:center}
+nav button.on{color:var(--ot);font-weight:600}
+nav button.on i{background:var(--o2)}
+.nb{top:0;right:calc(50% - 32px)}
+
+/* Cards, tiles, images */
+.card{background:var(--cd);border-radius:20px;padding:14px;box-shadow:var(--sh)}
+.row{display:flex;align-items:center;gap:12px}
+.tile{width:64px;height:64px;border-radius:18px;background:var(--o2);display:grid;place-items:center;font-size:34px;flex:none}
+/* Photo: ilagay ang mga larawan sa mismong folder ng index.html. Kapag wala pa, emoji ang lalabas. */
+.simg{position:relative;overflow:hidden}
+.tile.simg{width:76px;height:76px}
+.simg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero{height:120px;font-size:64px;border-radius:24px;background:linear-gradient(135deg,var(--o2),#FFC7A8);display:grid;place-items:center;margin-bottom:14px}
+.hero.simg{width:100%;height:200px}
+.mu{color:var(--mu);font-size:13px}.b{font-weight:600}.pr{font:600 17px Rubik;color:var(--ot)}
+.vf{display:flex;align-items:center;gap:6px;color:var(--ok);font-weight:500;font-size:13px;margin:6px 0 14px}.vf .ic{width:16px;height:16px;stroke-width:2.4}
+
+/* Chips at buttons */
+.chips{display:flex;gap:10px;overflow:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:0 18px;border-radius:99px;border:0;background:var(--o2);color:var(--tx);font-weight:500;font-size:14px;min-height:44px}
+.chip.on{background:var(--o);color:#fff}
+.btn{width:100%;min-height:54px;border-radius:27px;background:var(--o);color:#fff;font:600 16px Rubik;padding:0 18px}
+.btn:disabled{background:var(--bd);color:var(--mu);cursor:not-allowed}
+.btn.g{background:transparent;color:var(--ot);border:2px solid var(--o)}
+.add{width:44px;height:44px;border-radius:50%;background:var(--o);color:#fff;font:500 24px/1 Rubik;display:grid;place-items:center;flex:none}
+.sm{min-height:44px;padding:0 18px;border-radius:14px;background:var(--o);color:#fff;font-weight:500;font-size:14px}
+
+/* Forms */
+.search{width:100%;min-height:52px;border-radius:16px;border:0;background:var(--o2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A766B' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 14px center/22px;color:var(--tx);padding:0 14px 0 46px;font:400 15px Rubik}
+.search::placeholder{color:var(--mu)}
+textarea{width:100%;border:1.5px solid var(--bd);border-radius:14px;background:var(--cd);color:var(--tx);font:400 14px Rubik;padding:10px;resize:none}
+.sec{margin:18px 0 10px;font:600 18px Rubik}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-weight:500;font-size:12px}
+.b0{background:var(--bd);color:var(--mu)}.b1{background:var(--wrb);color:var(--wr)}.b2{background:var(--okb);color:var(--ok)}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:6px 12px;border:1.5px solid var(--bd);border-radius:14px;background:var(--cd);margin-bottom:8px;width:100%;text-align:left;font-weight:500}
+.opt.on{border-color:var(--o);background:var(--o2)}
+.mk{width:22px;height:22px;border:2px solid var(--mu);border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;flex:none}
+.mk.sq{border-radius:6px}.on .mk{background:var(--o);border-color:var(--o)}
+.step{display:flex;align-items:center;border-radius:14px;background:var(--o2)}
+.step button{width:44px;height:44px;font:500 20px Rubik;color:var(--ot)}
+.step span{min-width:26px;text-align:center;font-weight:600}
+.bar{padding:12px 16px;background:var(--bg)}
+
+/* Menu grid (2 columns) */
+#list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gi{position:relative;background:var(--cd);border-radius:20px;padding:10px;box-shadow:var(--sh);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.simg.mi{width:100%;aspect-ratio:1;border-radius:16px;font-size:56px;display:grid;place-items:center;background:var(--o2);margin-bottom:6px}
+.bs{position:absolute;top:16px;left:16px;z-index:2}
+.gn{font-size:15px;line-height:1.25}
+.gb{justify-content:space-between;margin-top:6px}
+#list .empty{grid-column:1/-1}
+
+/* Totals */
+.sum div{display:flex;justify-content:space-between;padding:3px 0}
+.tot{border-top:2px dashed var(--bd);margin-top:6px;padding-top:8px!important;font:600 20px Rubik}
+.tot b{color:var(--ot)}
+
+/* Feedback: toast, dialog, errors, status */
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:var(--bk);color:#fff;border-radius:16px;padding:12px 14px;font-weight:500;display:flex;gap:10px;align-items:center;z-index:9;animation:up .2s}
+.toast button{margin-left:auto;color:#FFB48F;font-weight:600;min-height:44px}
+@keyframes up{from{transform:translateY(10px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.ov{position:absolute;inset:0;background:#000a;display:grid;place-items:end center;z-index:10}
+.sheet{background:var(--cd);width:100%;border-radius:28px 28px 0 0;padding:22px 16px 18px}
+.err{color:var(--er);font-weight:500;font-size:13px;margin-top:6px}
+.ok{background:var(--okb);color:var(--ok);border-radius:16px;padding:12px;font-weight:600;margin-bottom:12px}
+.stp{display:flex;justify-content:space-between;position:relative;margin:10px 4px 6px}
+.stp:before{content:"";position:absolute;top:13px;left:12%;right:12%;height:4px;border-radius:2px;background:var(--bd)}
+.stp div{flex:1;text-align:center;font-size:12px;font-weight:500;position:relative;color:var(--mu)}
+.stp i{display:grid;place-items:center;margin:0 auto 4px;width:28px;height:28px;border-radius:50%;background:var(--mu);color:var(--bg);font-style:normal}
+.stp .d i{background:var(--ok)}.stp .d{color:var(--ok)}.stp .c i{background:var(--o);color:#fff}.stp .c{color:var(--ot)}
+.empty{text-align:center;padding:40px 10px}.empty .e{font-size:54px}
+
+/* Welcome / onboarding */
+.wl{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 24px 28px;overflow:auto}
+.skip{align-self:flex-end;min-height:44px;padding:0 12px;font-weight:500;color:var(--ot)}
+.ring{width:260px;height:260px;flex:none;border-radius:50%;background:var(--o);display:grid;place-items:center;margin:16px 0 36px}
+.simg.wp{width:212px;height:212px;border-radius:50%;font-size:100px;display:grid;place-items:center;background:var(--o2);box-shadow:0 12px 30px rgba(120,40,10,.35)}
+.wl h1{font-size:28px}
+.wd{font-size:15px;max-width:280px;margin:10px 0 0;line-height:1.5}
+.dots{display:flex;margin:auto 0 12px;padding-top:20px}
+.dots button{width:30px;height:44px;display:grid;place-items:center}
+.dots span{display:block;width:10px;height:10px;border-radius:5px;background:var(--mu);opacity:.45}
+.dots span.on{width:26px;background:var(--o);opacity:1}
+.btn.go{text-transform:uppercase;letter-spacing:.08em}
